@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Output directory (user-specific)
+ai_history_md/
+
+# Temp files
+*.tmp
+*.log
+/tmp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build artifacts
+dist/
+build/
+
+PUBLISH.md

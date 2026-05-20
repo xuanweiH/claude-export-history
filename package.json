@@ -1,0 +1,56 @@
+{
+  "name": "claude-export-history",
+  "version": "1.0.0",
+  "description": "Auto export Claude Code conversations to Markdown files on /clear, /export-history, and session end",
+  "keywords": [
+    "claude-code",
+    "claude",
+    "anthropic",
+    "plugin",
+    "export",
+    "history",
+    "markdown",
+    "conversation",
+    "chat-export"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/claude-export-history"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/claude-export-history/issues"
+  },
+  "homepage": "https://github.com/your-username/claude-export-history#readme",
+  "files": [
+    "hooks/",
+    "scripts/",
+    "skills/",
+    "README.md",
+    "INSTALL.md",
+    "LICENSE",
+    ".gitignore"
+  ],
+  "main": "hooks/hooks.json",
+  "bin": {
+    "claude-export-install": "./scripts/install.js",
+    "claude-export-uninstall": "./scripts/uninstall.js"
+  },
+  "scripts": {
+    "postinstall": "node scripts/install.js",
+    "postuninstall": "node scripts/uninstall.js"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "peerDependencies": {},
+  "claudePlugin": {
+    "id": "claude-export-history",
+    "displayName": "Claude Export History",
+    "description": "Auto export conversations to Markdown",
+    "version": "1.0.0",
+    "hooks": "hooks/hooks.json",
+    "skills": ["skills/export-history"]
+  }
+}

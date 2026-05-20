@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": "/clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/user-prompt-export.sh\"",
+            "async": true,
+            "timeout": 30
+          }
+        ],
+        "description": "Export conversation before /clear executes"
+      },
+      {
+        "matcher": "/export-history",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/user-prompt-export.sh\"",
+            "async": true,
+            "timeout": 30
+          }
+        ],
+        "description": "Export conversation on /export-history command"
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import json,sys; d=json.load(sys.stdin); print(d.get('transcript_path',''))\" > /tmp/claude_current_transcript.txt",
+            "async": true,
+            "timeout": 5
+          }
+        ],
+        "description": "Save current transcript path for /export-history skill"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/auto-export.sh\"",
+            "async": false,
+            "timeout": 10
+          }
+        ],
+        "description": "Export conversation on session end (/clear or terminal close)"
+      }
+    ]
+  }
+}
